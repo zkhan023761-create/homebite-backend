@@ -1,0 +1,157 @@
+{
+  "info": {
+    "name": "HomeBite API",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json"
+  },
+  "variable": [
+    { "key": "baseUrl", "value": "http://localhost:5000/api" },
+    { "key": "token", "value": "" }
+  ],
+  "item": [
+    {
+      "name": "Auth",
+      "item": [
+        {
+          "name": "Register",
+          "request": {
+            "method": "POST",
+            "header": [{ "key": "Content-Type", "value": "application/json" }],
+            "url": "{{baseUrl}}/auth/register",
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"name\": \"Aarav Sharma\",\n  \"email\": \"aarav@example.com\",\n  \"phone\": \"+919800000010\",\n  \"password\": \"HomeBiteDemo@2026\",\n  \"role\": \"tenant\",\n  \"city\": \"Pune\"\n}"
+            }
+          }
+        },
+        {
+          "name": "Login",
+          "request": {
+            "method": "POST",
+            "header": [{ "key": "Content-Type", "value": "application/json" }],
+            "url": "{{baseUrl}}/auth/login",
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"email\": \"tenant1@homebite.in\",\n  \"password\": \"HomeBiteDemo@2026\"\n}"
+            }
+          }
+        },
+        {
+          "name": "Me",
+          "request": {
+            "method": "GET",
+            "header": [{ "key": "Authorization", "value": "Bearer {{token}}" }],
+            "url": "{{baseUrl}}/auth/me"
+          }
+        }
+      ]
+    },
+    {
+      "name": "PGs",
+      "item": [
+        {
+          "name": "Search PGs",
+          "request": {
+            "method": "GET",
+            "url": "{{baseUrl}}/pgs?city=Pune&maxRent=7000&wifi=true"
+          }
+        },
+        {
+          "name": "Create PG (Owner)",
+          "request": {
+            "method": "POST",
+            "header": [
+              { "key": "Authorization", "value": "Bearer {{token}}" },
+              { "key": "Content-Type", "value": "application/json" }
+            ],
+            "url": "{{baseUrl}}/pgs",
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"title\": \"Sunrise PG Kothrud\",\n  \"category\": \"standard\",\n  \"rent\": 5500,\n  \"deposit\": 10000,\n  \"area\": \"Kothrud\",\n  \"city\": \"Pune\",\n  \"roomType\": \"shared\",\n  \"facilities\": { \"wifi\": true, \"furnished\": true }\n}"
+            }
+          }
+        }
+      ]
+    },
+    {
+      "name": "Enquiries & Visits",
+      "item": [
+        {
+          "name": "Create Enquiry (Tenant)",
+          "request": {
+            "method": "POST",
+            "header": [
+              { "key": "Authorization", "value": "Bearer {{token}}" },
+              { "key": "Content-Type", "value": "application/json" }
+            ],
+            "url": "{{baseUrl}}/enquiries",
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"listing\": \"<listingId>\",\n  \"message\": \"Is a bed available from next month?\"\n}"
+            }
+          }
+        },
+        {
+          "name": "Accept/Reject Enquiry (Owner)",
+          "request": {
+            "method": "PATCH",
+            "header": [
+              { "key": "Authorization", "value": "Bearer {{token}}" },
+              { "key": "Content-Type", "value": "application/json" }
+            ],
+            "url": "{{baseUrl}}/enquiries/<enquiryId>",
+            "body": { "mode": "raw", "raw": "{\n  \"status\": \"accepted\"\n}" }
+          }
+        }
+      ]
+    },
+    {
+      "name": "Cooks & Meals",
+      "item": [
+        {
+          "name": "Search Cooks",
+          "request": { "method": "GET", "url": "{{baseUrl}}/cooks?area=Kothrud&vegType=veg" }
+        },
+        {
+          "name": "Voice Menu Draft (Cook)",
+          "request": {
+            "method": "POST",
+            "header": [{ "key": "Authorization", "value": "Bearer {{token}}" }],
+            "url": "{{baseUrl}}/menu/voice",
+            "body": {
+              "mode": "formdata",
+              "formdata": [{ "key": "audio", "type": "file", "src": "" }]
+            }
+          }
+        }
+      ]
+    },
+    {
+      "name": "Match, Social, Admin & Payments",
+      "item": [
+        {
+          "name": "Smart Living Match (Tenant)",
+          "request": {
+            "method": "POST",
+            "header": [
+              { "key": "Authorization", "value": "Bearer {{token}}" },
+              { "key": "Content-Type", "value": "application/json" }
+            ],
+            "url": "{{baseUrl}}/match",
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"city\": \"Pune\",\n  \"area\": \"Kothrud\",\n  \"monthlyBudget\": 12000,\n  \"foodPreference\": \"veg\"\n}"
+            }
+          }
+        },
+        {
+          "name": "Admin Pending",
+          "request": {
+            "method": "GET",
+            "header": [{ "key": "Authorization", "value": "Bearer {{token}}" }],
+            "url": "{{baseUrl}}/admin/pending"
+          }
+        }
+      ]
+    }
+  ]
+}
