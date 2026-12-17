@@ -80,7 +80,7 @@ async function getCookById(id, viewer) {
   }
 
   const [menuItems, mealPlans, reviews] = await Promise.all([
-    MenuItem.find({ cook: cook._id, available: true }).sort({ createdAt: -1 }).limit(30).lean(),
+    MenuItem.find({ cook: cook._id, available: true }).sort({ createdAt: -1 }).limit(100).lean(),
     MealPlan.find({ cook: cook._id }).sort({ price: 1 }).lean(),
     Review.find({
       targetType: "cook",
