@@ -15,9 +15,11 @@ async function listMyMealRequests(user, query) {
   }
   if (query.status) filter.status = query.status;
 
+  const tenantFields = user.role === "cook" ? "name city phone email" : "name city";
+
   const [rows, total] = await Promise.all([
     MealRequest.find(filter)
-      .populate("tenant", "name city")
+      .populate("tenant", tenantFields)
       .populate("cook", "kitchenName areaServed vegType photos timeSlots")
       .populate("menuItem", "items mealType price")
       .populate("mealPlan", "type mealsPerDay price")
