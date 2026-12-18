@@ -397,15 +397,16 @@ async function moderateReview(reviewId, { status }) {
     );
   }
 
-  await Notification.create({
-    user: review.author,
-    type: "review_moderation",
-    title: status === "approved" ? "Review published on HomeBite" : "Review not approved",
-    body:
-      status === "approved"
-        ? "An admin approved your review and it is now live on the HomeBite home page."
-        : "Your submitted review was not approved by moderation.",
-  });
+  if (review.author) {
+    await Notification.create({
+      user: review.author,
+      type: "review_moderation",
+      text:
+        status === "approved"
+          ? "Review published on HomeBite: An admin approved your review and it is now live on the HomeBite home page."
+          : "Review not approved: Your submitted review was not approved by moderation.",
+    });
+  }
 
   return { ...review.toObject(), id: review._id.toString() };
 }
